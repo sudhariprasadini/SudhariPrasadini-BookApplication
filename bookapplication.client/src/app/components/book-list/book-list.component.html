@@ -1,0 +1,72 @@
+<div class="list-container">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h2>My Book Collection</h2>
+      <p class="subtitle">Browse, edit and manage your books</p>
+    </div>
+    <a routerLink="/add" class="btn-add">
+      ＋ Add Book
+    </a>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <span class="stat-chip">
+      📚 Total: <span class="count">{{ books.length }}</span>
+    </span>
+  </div>
+
+  <!-- Table Card -->
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th>Published</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- Book Rows -->
+        <tr *ngFor="let book of books">
+          <td><span class="book-title">{{ book.title }}</span></td>
+          <td>{{ book.author }}</td>
+          <td><span class="book-isbn">{{ book.isbn }}</span></td>
+          <td>
+            <span class="date-badge">
+              🗓 {{ book.publicationDate | date: 'mediumDate' }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn-edit" (click)="editBook(book.id)">
+                ✏️ Edit
+              </button>
+              <button class="btn-delete" (click)="deleteBook(book.id)">
+                🗑 Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Empty State -->
+        <tr *ngIf="books.length === 0">
+          <td colspan="5">
+            <div class="empty-state">
+              <span class="empty-icon">📭</span>
+              <p>No books in your collection yet.</p>
+              <a routerLink="/add" class="btn-add">Add your first book</a>
+            </div>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+</div>

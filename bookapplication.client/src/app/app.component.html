@@ -1,0 +1,14 @@
+﻿<nav>
+  <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+    Book List
+  </a>
+  <a routerLink="/add" routerLinkActive="active-link">
+    + Add Book
+  </a>
+</nav>
+
+<div class="page-wrapper">
+  <router-outlet></router-outlet>
+</div>
+
+<app-notification></app-notification>

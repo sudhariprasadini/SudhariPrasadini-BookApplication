@@ -1,0 +1,8 @@
+<div class="notification-container" *ngIf="notification" [ngClass]="notification.type">
+    <div class="notification-content">
+        <span class="icon">
+            {{ notification.type === 'success' ? '✅' : (notification.type === 'error' ? '❌' : 'ℹ️') }}
+        </span>
+        <span class="message">{{ notification.message }}</span>
+    </div>
+</div>

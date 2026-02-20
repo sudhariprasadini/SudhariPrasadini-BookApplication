@@ -1,0 +1,16 @@
+@BookApplication.Server_HostAddress = https://localhost:7256
+
+
+GET {{BookApplication.Server_HostAddress}}/api/book
+Accept: application/json
+
+
+POST {{BookApplication.Server_HostAddress}}/api/book
+Content-Type: application/json
+
+{
+  "title": "Example Book",
+  "author": "Author Name",
+  "isbn": "1234567890",
+  "publicationDate": "2024-01-01T00:00:00"
+}
